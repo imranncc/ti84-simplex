@@ -26,3 +26,15 @@ def numbers(line, size):
         if not finite(x):
             raise ValueError("number")
     return row
+
+
+def read_model(read):
+    n, m = dimensions(read())
+    c = numbers(read(), n)
+    rows = []
+    for i in range(m):
+        row = numbers(read(), n + 2)
+        if row[n] not in (-1, 0, 1):
+            raise ValueError("sign")
+        rows.append(row)
+    return c, rows

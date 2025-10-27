@@ -12,3 +12,11 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(s.numbers(" .5  2e1 ", 2), [.5, 20])
         for line in ["1", "1 2 3", "nan 0", "0 inf", "a 1"]:
             self.assertRaises(ValueError, s.numbers, line, 2)
+
+    def test_read_constraint_signs_without_truncating_fractional_values(self):
+        for sign in [-1, 0, 1, -1.1, 2]:
+            read = iter(["1 1", "1", "2 %s 4" % sign]).__next__
+            if sign in [-1, 0, 1]:
+                self.assertEqual(s.read_model(read)[1][0][1], sign)
+            else:
+                self.assertRaises(ValueError, s.read_model, read)
