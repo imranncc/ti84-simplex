@@ -20,3 +20,9 @@ class DemoTests(unittest.TestCase):
                 self.assertEqual(s.read_model(read)[1][0][1], sign)
             else:
                 self.assertRaises(ValueError, s.read_model, read)
+
+    def test_normalize_negative_bounds_without_changing_the_input(self):
+        for sign in (-1, 0, 1):
+            row = [-2, sign, -3]
+            self.assertEqual(s.normalize(row), [2, -sign, 3])
+            self.assertEqual(row[-1], -3)

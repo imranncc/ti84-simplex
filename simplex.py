@@ -38,3 +38,9 @@ def read_model(read):
             raise ValueError("sign")
         rows.append(row)
     return c, rows
+
+
+def normalize(row):
+    if row[-1] < 0:
+        return [-x for x in row]
+    return row[:]
