@@ -11,3 +11,18 @@ def dimensions(line):
     if n < 1 or m < 0:
         raise ValueError("size")
     return n, m
+
+
+def finite(x):
+    return x - x == 0
+
+
+def numbers(line, size):
+    parts = line.split()
+    if len(parts) != size:
+        raise ValueError("width")
+    row = [float(token) for token in parts]
+    for x in row:
+        if not finite(x):
+            raise ValueError("number")
+    return row
