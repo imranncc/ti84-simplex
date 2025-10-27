@@ -26,3 +26,8 @@ class DemoTests(unittest.TestCase):
             row = [-2, sign, -3]
             self.assertEqual(s.normalize(row), [2, -sign, 3])
             self.assertEqual(row[-1], -3)
+
+    def test_scale_constraint_coefficients_before_pivot_selection(self):
+        self.assertEqual(s.scaled([2., 4., -1., 6.]), [.5, 1., -1., 1.5])
+        self.assertEqual(s.scaled([1e-12, 0, 2e-12]), [1., 0, 2.])
+        self.assertEqual(s.scaled([0, 1, 4]), [0, 1, 4])

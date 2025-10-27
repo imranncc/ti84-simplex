@@ -44,3 +44,17 @@ def normalize(row):
     if row[-1] < 0:
         return [-x for x in row]
     return row[:]
+
+
+def scaled(row):
+    out = normalize(row)
+    scale = 0.0
+    for j in range(len(row) - 2):
+        scale = max(scale, abs(out[j]))
+    if scale:
+        for j in range(len(row) - 2):
+            out[j] /= scale
+        out[-1] /= scale
+        if not finite(out[-1]):
+            raise ArithmeticError()
+    return out
