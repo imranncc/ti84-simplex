@@ -99,3 +99,17 @@ def inverse(matrix):
     for i in range(m):
         a[i] = a[i][m:]
     return a
+
+
+# IDs 0..n-1 are decisions. n+i is the signed auxiliary for row i.
+# n+m+i is a temporary positive unit column for Phase I.
+def column(rows, n, j):
+    m = len(rows)
+    if j < n:
+        return [row[j] for row in rows]
+    values = [0.0] * m
+    if j < n + m:
+        values[j-n] = -rows[j-n][n]
+    else:
+        values[j-n-m] = 1.0
+    return values

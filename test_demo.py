@@ -42,3 +42,10 @@ class DemoTests(unittest.TestCase):
         for y, expected in zip(s.apply(a, x), [2, 3]):
             self.assertAlmostEqual(y, expected)
         self.assertRaises(ArithmeticError, s.inverse, [[1, 2], [2, 4]])
+
+    def test_generate_slack_and_surplus_columns_on_demand(self):
+        r = [[2, -1, 5], [3, 1, 7], [4, 0, 1]]
+        self.assertEqual(s.column(r, 1, 0), [2, 3, 4])
+        self.assertEqual(s.column(r, 1, 1), [1, 0, 0])
+        self.assertEqual(s.column(r, 1, 2), [0, -1, 0])
+        self.assertEqual(s.column(r, 1, 6), [0, 0, 1])
