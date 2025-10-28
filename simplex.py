@@ -132,3 +132,23 @@ def basis_inverse(rows, n, ids):
         for k in range(i):
             a[i][k], a[k][i] = a[k][i], a[i][k]
     return a
+
+
+def cost(j, c, m, phase):
+    if phase == 1:
+        if j >= len(c) + m:
+            return -1.0
+        return 0.0
+    if j < len(c):
+        return c[j]
+    return 0.0
+
+
+def prices(inv, ids, c, phase):
+    m = len(ids)
+    y = [0.0] * m
+    for i in range(m):
+        value = cost(ids[i], c, m, phase)
+        for k in range(m):
+            y[k] += value * inv[i][k]
+    return y

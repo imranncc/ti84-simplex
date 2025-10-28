@@ -55,3 +55,8 @@ class DemoTests(unittest.TestCase):
         b = s.initial(r, 1)
         self.assertEqual(b, [1, 5, 6])
         self.assertEqual(s.apply(s.basis_inverse(r, 1, b), [3, 2, 1]), [3, 2, 1])
+
+    def test_price_the_current_basis_against_either_objective(self):
+        inv = [[1, -2], [0, 1]]
+        self.assertEqual(s.prices(inv, [0, 4], [3], 1), [0, -1])
+        self.assertEqual(s.prices(inv, [0, 4], [3], 2), [3, -6])
