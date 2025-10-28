@@ -85,3 +85,8 @@ class DemoTests(unittest.TestCase):
         self.assertTrue(s.exchange(ids, 0, 1, b))
         self.assertFalse(s.exchange(ids, 0, 0, b))
         self.assertEqual(ids, [1])
+
+    def test_advance_the_revised_simplex_basis_until_pricing_stops(self):
+        r = [[1, -1, 2]]
+        self.assertEqual(s.optimize(r, [1], [1], [1], 2), ("OPT", [2]))
+        self.assertEqual(s.optimize(r, [1], [1], [0], 2), ("LIMIT", []))

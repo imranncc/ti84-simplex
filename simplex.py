@@ -206,3 +206,24 @@ def exchange(ids, i, j, budget):
     ids[i] = j
     budget[0] -= 1
     return True
+
+
+def optimize(rows, c, ids, budget, phase):
+    n = len(c)
+    b = [row[-1] for row in rows]
+    while True:
+        inv = basis_inverse(rows, n, ids)
+        values = basic_values(inv, b)
+        y = prices(inv, ids, c, phase)
+        j = entering(rows, c, ids, y, phase)
+        if j < 0:
+            return "OPT", values
+        direction = apply(inv, column(rows, n, j))
+        i = leaving(ids, values, direction)
+        if i < 0:
+            if phase == 1:
+                raise ArithmeticError()
+            return "UNBD", []
+        if not exchange(ids, i, j, budget):
+            return "LIMIT", []
+        del inv
