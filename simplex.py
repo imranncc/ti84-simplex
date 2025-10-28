@@ -198,3 +198,11 @@ def basic_values(inv, b):
         if x[i] < 0:
             x[i] = 0.0
     return x
+
+
+def exchange(ids, i, j, budget):
+    if budget[0] <= 0:
+        return False
+    ids[i] = j
+    budget[0] -= 1
+    return True

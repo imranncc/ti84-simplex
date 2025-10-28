@@ -79,3 +79,9 @@ class DemoTests(unittest.TestCase):
     def test_reject_a_numerically_infeasible_basic_solution(self):
         self.assertEqual(s.basic_values([[1]], [-1e-12]), [0])
         self.assertRaises(ArithmeticError, s.basic_values, [[1]], [-0.01])
+
+    def test_limit_basis_exchanges_across_both_phases(self):
+        ids, b = [2], [1]
+        self.assertTrue(s.exchange(ids, 0, 1, b))
+        self.assertFalse(s.exchange(ids, 0, 0, b))
+        self.assertEqual(ids, [1])
