@@ -188,3 +188,13 @@ def leaving(ids, values, direction):
     if best < 0 and small:
         raise ArithmeticError()
     return best
+
+
+def basic_values(inv, b):
+    x = apply(inv, b)
+    for i in range(len(x)):
+        if x[i] < -EPS:
+            raise ArithmeticError()
+        if x[i] < 0:
+            x[i] = 0.0
+    return x

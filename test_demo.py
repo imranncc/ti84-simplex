@@ -75,3 +75,7 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(s.leaving([2, 7], [2, 4], [1, 2]), 0)
         self.assertEqual(s.leaving([1], [1], [-1]), -1)
         self.assertRaises(ArithmeticError, s.leaving, [1], [1], [1e-13])
+
+    def test_reject_a_numerically_infeasible_basic_solution(self):
+        self.assertEqual(s.basic_values([[1]], [-1e-12]), [0])
+        self.assertRaises(ArithmeticError, s.basic_values, [[1]], [-0.01])
