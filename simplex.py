@@ -113,3 +113,22 @@ def column(rows, n, j):
     else:
         values[j-n-m] = 1.0
     return values
+
+
+def initial(rows, n):
+    ids = []
+    for i in range(len(rows)):
+        j = n + i
+        if rows[i][n] != -1:
+            j += len(rows)
+        ids.append(j)
+    return ids
+
+
+def basis_inverse(rows, n, ids):
+    # Invert the transpose, then transpose back without another matrix.
+    a = inverse([column(rows, n, j) for j in ids])
+    for i in range(len(a)):
+        for k in range(i):
+            a[i][k], a[k][i] = a[k][i], a[i][k]
+    return a

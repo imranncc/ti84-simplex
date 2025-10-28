@@ -49,3 +49,9 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(s.column(r, 1, 1), [1, 0, 0])
         self.assertEqual(s.column(r, 1, 2), [0, -1, 0])
         self.assertEqual(s.column(r, 1, 6), [0, 0, 1])
+
+    def test_choose_a_starting_basis_for_mixed_constraint_types(self):
+        r = [[1, -1, 3], [1, 0, 2], [1, 1, 1]]
+        b = s.initial(r, 1)
+        self.assertEqual(b, [1, 5, 6])
+        self.assertEqual(s.apply(s.basis_inverse(r, 1, b), [3, 2, 1]), [3, 2, 1])
