@@ -31,3 +31,7 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(s.scaled([2., 4., -1., 6.]), [.5, 1., -1., 1.5])
         self.assertEqual(s.scaled([1e-12, 0, 2e-12]), [1., 0, 2.])
         self.assertEqual(s.scaled([0, 1, 4]), [0, 1, 4])
+
+    def test_compute_dot_products_and_basis_values_with_finite_checks(self):
+        self.assertEqual(s.apply([[2, 1], [-1, 3]], [3, 4]), [10, 9])
+        self.assertRaises(ArithmeticError, s.dot, [1e300], [1e300])

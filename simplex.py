@@ -58,3 +58,16 @@ def scaled(row):
         if not finite(out[-1]):
             raise ArithmeticError()
     return out
+
+
+def dot(u, v):
+    total = 0.0
+    for i in range(len(u)):
+        total += u[i] * v[i]
+    if not finite(total):
+        raise ArithmeticError()
+    return total
+
+
+def apply(matrix, v):
+    return [dot(row, v) for row in matrix]
