@@ -63,3 +63,9 @@ class DemoTests(unittest.TestCase):
 
     def test_exclude_basic_variables_and_missing_equality_slacks(self):
         self.assertEqual(list(s.candidates([[1, 0, 2], [2, -1, 5]], 1, [3, 0])), [2])
+
+    def test_select_the_first_improving_nonbasic_variable(self):
+        with self.assertRaises(ArithmeticError):
+            s.entering([[1,-1,-1,0]], [1,-.9999999999], [0], [1], 2)
+        self.assertEqual(s.entering([], [1, 20], [], [], 2), 0)
+        self.assertEqual(s.entering([[1, 0, 1]], [1], [2], [-1], 1), 0)

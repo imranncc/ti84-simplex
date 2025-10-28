@@ -158,3 +158,13 @@ def candidates(rows, n, ids):
     for j in range(n + len(rows)):
         if j not in ids and (j < n or rows[j-n][n] != 0):
             yield j
+
+
+def entering(rows, c, ids, y, phase):
+    for j in candidates(rows, len(c), ids):
+        gain = cost(j, c, len(rows), phase) - dot(y, column(rows, len(c), j))
+        if 0 < gain <= EPS:
+            raise ArithmeticError()
+        if gain > EPS:
+            return j
+    return -1
