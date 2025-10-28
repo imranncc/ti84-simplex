@@ -35,3 +35,10 @@ class DemoTests(unittest.TestCase):
     def test_compute_dot_products_and_basis_values_with_finite_checks(self):
         self.assertEqual(s.apply([[2, 1], [-1, 3]], [3, 4]), [10, 9])
         self.assertRaises(ArithmeticError, s.dot, [1e300], [1e300])
+
+    def test_pivot_on_the_strongest_available_basis_entry(self):
+        a = [[1e-8, 1.], [1., 1.]]
+        x = s.apply(s.inverse(a), [2., 3.])
+        for y, expected in zip(s.apply(a, x), [2, 3]):
+            self.assertAlmostEqual(y, expected)
+        self.assertRaises(ArithmeticError, s.inverse, [[1, 2], [2, 4]])

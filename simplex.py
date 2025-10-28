@@ -71,3 +71,31 @@ def dot(u, v):
 
 def apply(matrix, v):
     return [dot(row, v) for row in matrix]
+
+
+def inverse(matrix):
+    m = len(matrix)
+    a = []
+    for i in range(m):
+        row = matrix[i][:] + [0.0] * m
+        row[m+i] = 1.0
+        a.append(row)
+    for j in range(m):
+        p = j
+        for i in range(j + 1, m):
+            if abs(a[i][j]) > abs(a[p][j]):
+                p = i
+        a[p], a[j] = a[j], a[p]
+        pivot = a[j][j]
+        if abs(pivot) < EPS:
+            raise ArithmeticError()
+        for k in range(2*m):
+            a[j][k] /= pivot
+        for i in range(m):
+            if i != j:
+                v = a[i][j]
+                for k in range(2*m):
+                    a[i][k] -= v * a[j][k]
+    for i in range(m):
+        a[i] = a[i][m:]
+    return a
