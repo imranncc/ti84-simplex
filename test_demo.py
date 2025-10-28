@@ -69,3 +69,9 @@ class DemoTests(unittest.TestCase):
             s.entering([[1,-1,-1,0]], [1,-.9999999999], [0], [1], 2)
         self.assertEqual(s.entering([], [1, 20], [], [], 2), 0)
         self.assertEqual(s.entering([[1, 0, 1]], [1], [2], [-1], 1), 0)
+
+    def test_break_minimum_ratio_ties_by_the_leaving_variable_id(self):
+        self.assertEqual(s.leaving([7, 2], [2, 4], [1, 2]), 1)
+        self.assertEqual(s.leaving([2, 7], [2, 4], [1, 2]), 0)
+        self.assertEqual(s.leaving([1], [1], [-1]), -1)
+        self.assertRaises(ArithmeticError, s.leaving, [1], [1], [1e-13])

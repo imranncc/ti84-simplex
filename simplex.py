@@ -168,3 +168,23 @@ def entering(rows, c, ids, y, phase):
         if gain > EPS:
             return j
     return -1
+
+
+def leaving(ids, values, direction):
+    best = -1
+    ratio = 0.0
+    small = False
+    for i in range(len(ids)):
+        d = direction[i]
+        if 0 < d <= EPS:
+            small = True
+        if d > EPS:
+            t = values[i] / d
+            if not finite(t):
+                raise ArithmeticError()
+            if best < 0 or t < ratio or (t == ratio and ids[i] < ids[best]):
+                best = i
+                ratio = t
+    if best < 0 and small:
+        raise ArithmeticError()
+    return best
