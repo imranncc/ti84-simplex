@@ -60,3 +60,6 @@ class DemoTests(unittest.TestCase):
         inv = [[1, -2], [0, 1]]
         self.assertEqual(s.prices(inv, [0, 4], [3], 1), [0, -1])
         self.assertEqual(s.prices(inv, [0, 4], [3], 2), [3, -6])
+
+    def test_exclude_basic_variables_and_missing_equality_slacks(self):
+        self.assertEqual(list(s.candidates([[1, 0, 2], [2, -1, 5]], 1, [3, 0])), [2])

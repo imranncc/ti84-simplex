@@ -152,3 +152,9 @@ def prices(inv, ids, c, phase):
         for k in range(m):
             y[k] += value * inv[i][k]
     return y
+
+
+def candidates(rows, n, ids):
+    for j in range(n + len(rows)):
+        if j not in ids and (j < n or rows[j-n][n] != 0):
+            yield j
