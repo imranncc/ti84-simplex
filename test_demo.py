@@ -178,3 +178,9 @@ class DemoTests(unittest.TestCase):
         out = subprocess.check_output([sys.executable, "simplex.py"],
             input=Path("examples/production.txt").read_bytes(), timeout=4)
         self.assertEqual(out, b"x1=2\nx2=2\nz*=10\n")
+
+    def test_demonstrate_minimization_with_a_negated_objective(self):
+        from pathlib import Path
+        out = []
+        s.run(iter(Path("examples/minimum.txt").read_text().splitlines()).__next__, out.append)
+        self.assertEqual(out, ["x1=2", "x2=0", "z*=-4"])
