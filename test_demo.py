@@ -126,3 +126,7 @@ class DemoTests(unittest.TestCase):
             self.assertEqual(s.solve([1], model)[0], "NUMERIC")
         self.assertEqual(s.solve([1,-.9999999999], [[1,-1,-1,0]])[0], "NUMERIC")
         self.assertEqual(s.solve([1], [[1, 1, 1]], 0)[0], "LIMIT")
+
+    def test_check_pricing_near_the_objective_precision_limit(self):
+        self.assertEqual(s.solve([1, 1e-12], [[1, 0, -1, 1]])[0], "NUMERIC")
+        self.assertEqual(s.solve([1e-12], [[1, -1, 1]])[2], 1e-12)
