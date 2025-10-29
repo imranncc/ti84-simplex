@@ -184,3 +184,10 @@ class DemoTests(unittest.TestCase):
         out = []
         s.run(iter(Path("examples/minimum.txt").read_text().splitlines()).__next__, out.append)
         self.assertEqual(out, ["x1=2", "x2=0", "z*=-4"])
+
+    def test_contrast_infeasible_and_unbounded_input_decks(self):
+        from pathlib import Path
+        for case, status in [("infeasible","INF"), ("unbounded","UNBD")]:
+            out = []
+            s.run(iter(Path("examples/"+case+".txt").read_text().splitlines()).__next__, out.append)
+            self.assertEqual(out, [status])
