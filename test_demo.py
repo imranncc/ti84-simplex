@@ -95,3 +95,13 @@ class DemoTests(unittest.TestCase):
         for r, expected in [([[1, 0, 1]], "OPT"), ([[1, 0, 1], [1, 0, 2]], "INF"), ([[1, 1, 2]], "OPT")]:
             ids = s.initial(r, 1)
             self.assertEqual(s.phase_one(r, [1], ids, [10]), expected)
+
+    def test_remove_zero_artificials_using_transformed_coefficients(self):
+        r = [[1, 1, 0, 0], [1, -1, 0, 0]]
+        ids = s.initial(r, 2)
+        self.assertTrue(s.cleanup(r, 2, ids, [3]))
+        self.assertEqual(ids, [0, 1])
+        r = [[1, 0, 1], [1, 0, 1]]
+        ids = [0, 4]
+        self.assertTrue(s.cleanup(r, 1, ids, [0]))
+        self.assertEqual(ids, [0, 4])

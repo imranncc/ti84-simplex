@@ -245,3 +245,22 @@ def phase_one(rows, c, ids, budget):
     if total > EPS:
         return "INF"
     return "OPT"
+
+
+def cleanup(rows, n, ids, budget):
+    # If the transformed row has no eligible coefficient, its zero
+    # artificial remains fixed. It cannot re-enter or change the objective.
+    for i in range(len(ids)):
+        if ids[i] < n + len(rows):
+            continue
+        inv = basis_inverse(rows, n, ids)
+        for j in candidates(rows, n, ids):
+            value = dot(inv[i], column(rows, n, j))
+            if abs(value) > EPS:
+                if not exchange(ids, i, j, budget):
+                    return False
+                break
+            if value != 0.0:
+                raise ArithmeticError()
+        del inv
+    return True
