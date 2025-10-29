@@ -349,3 +349,7 @@ def run(read=input, write=print):
         write("INVALID")
     except MemoryError:
         write("MEMORY")
+
+
+if __name__ == "__main__":
+    run()

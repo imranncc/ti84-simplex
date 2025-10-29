@@ -171,3 +171,10 @@ class DemoTests(unittest.TestCase):
         out = []
         s.run(fail, out.append)
         self.assertEqual(out, ["MEMORY"])
+
+    def test_run_the_production_model_from_standard_input(self):
+        import subprocess, sys
+        from pathlib import Path
+        out = subprocess.check_output([sys.executable, "simplex.py"],
+            input=Path("examples/production.txt").read_bytes(), timeout=4)
+        self.assertEqual(out, b"x1=2\nx2=2\nz*=10\n")
