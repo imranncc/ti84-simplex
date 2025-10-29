@@ -115,3 +115,14 @@ class DemoTests(unittest.TestCase):
         for sign, x in [(-1, 3), (0, 1), (1, 1)]:
             self.assertFalse(s.valid([x], [[1, sign, 2]]))
         self.assertTrue(s.valid([2], [[1, 0, 2]]))
+
+    def test_solve_both_phases_with_one_bounded_public_entry_point(self):
+        model = [[1, 1, -1, 4], [1, 0, -1, 2], [0, 1, -1, 3]]
+        self.assertEqual(s.solve([3, 2], model), ("OPT", [2, 2], 10))
+        self.assertEqual(s.solve([1], [[1, 1, 1], [1, -1, 3]])[2], 3)
+        self.assertEqual(s.solve([1], [[1, 1, 2], [1, -1, 1]])[0], "INF")
+        self.assertEqual(s.solve([1], [[1, 1, 1]])[0], "UNBD")
+        for model in ([[1,-1,-1e-12]], [[1,0,1],[1,0,1.0000000001]]):
+            self.assertEqual(s.solve([1], model)[0], "NUMERIC")
+        self.assertEqual(s.solve([1,-.9999999999], [[1,-1,-1,0]])[0], "NUMERIC")
+        self.assertEqual(s.solve([1], [[1, 1, 1]], 0)[0], "LIMIT")

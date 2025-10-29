@@ -288,3 +288,44 @@ def valid(x, rows):
         if (row[-2] <= 0 and delta > tol) or (row[-2] >= 0 and delta < -tol):
             return False
     return True
+
+
+def solve(c, rows, limit=300):
+    n = len(c)
+    if not n or not isinstance(limit, int) or limit < 0:
+        raise ValueError("size")
+    for row in rows:
+        if len(row) != n + 2 or row[n] not in (-1, 0, 1):
+            raise ValueError("row")
+        for v in row:
+            if not finite(v):
+                raise ValueError("number")
+    scale = 0.0
+    for v in c:
+        if not finite(v):
+            raise ValueError("number")
+        scale = max(scale, abs(v))
+    try:
+        work = [scaled(row) for row in rows]
+        ids = initial(work, n)
+        budget = [limit]
+        status = phase_one(work, c, ids, budget)
+        if status != "OPT":
+            return status, [], None
+        if not cleanup(work, n, ids, budget):
+            return "LIMIT", [], None
+        objective = c
+        if scale:
+            objective = [v / scale for v in c]
+            for j in range(n):
+                if c[j] and abs(objective[j]) <= EPS:
+                    raise ArithmeticError()
+        status, values = optimize(work, objective, ids, budget, 2)
+        if status != "OPT":
+            return status, [], None
+        x = unpack(ids, values, n)
+        if valid(x, rows):
+            return "OPT", x, dot(c, x)
+    except ArithmeticError:
+        pass
+    return "NUMERIC", [], None
