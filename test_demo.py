@@ -146,3 +146,8 @@ class DemoTests(unittest.TestCase):
             for model in (rows, rows[::-1]):
                 self.assertAlmostEqual(s.solve([1], model)[2], 3)
             self.assertEqual(rows, copy)
+
+    def test_exercise_flat_objectives_and_unconstrained_variables(self):
+        self.assertEqual(s.solve([0, -1], [])[2], 0)
+        self.assertEqual(s.solve([1], [])[0], "UNBD")
+        self.assertEqual(s.solve([1, 1], [[1, 1, -1, 4]])[2], 4)
