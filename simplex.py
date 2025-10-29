@@ -275,3 +275,16 @@ def unpack(ids, values, n):
         elif j >= n + len(ids) and values[i] > EPS:
             raise ArithmeticError()
     return x
+
+
+def valid(x, rows):
+    for v in x:
+        if not finite(v) or v < 0:
+            return False
+    for row in rows:
+        a = dot(x, row)
+        delta = a - row[-1]
+        tol = CHECK * max(1.0, abs(a), abs(row[-1]))
+        if (row[-2] <= 0 and delta > tol) or (row[-2] >= 0 and delta < -tol):
+            return False
+    return True

@@ -109,3 +109,9 @@ class DemoTests(unittest.TestCase):
     def test_recover_decision_values_without_exposing_auxiliary_columns(self):
         self.assertEqual(s.unpack([1, 3], [5, 2], 2), [0, 5])
         self.assertRaises(ArithmeticError, s.unpack, [2], [1], 1)
+
+    def test_check_each_answer_against_the_unscaled_constraints(self):
+        self.assertFalse(s.valid([-1], []))
+        for sign, x in [(-1, 3), (0, 1), (1, 1)]:
+            self.assertFalse(s.valid([x], [[1, sign, 2]]))
+        self.assertTrue(s.valid([2], [[1, 0, 2]]))
