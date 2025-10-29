@@ -164,3 +164,10 @@ class DemoTests(unittest.TestCase):
             out = []
             s.run(iter(lines).__next__, out.append)
             self.assertEqual(out[-1], last)
+
+    def test_keep_allocation_failures_separate_from_infeasibility(self):
+        def fail():
+            raise MemoryError()
+        out = []
+        s.run(fail, out.append)
+        self.assertEqual(out, ["MEMORY"])
