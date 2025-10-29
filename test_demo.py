@@ -90,3 +90,8 @@ class DemoTests(unittest.TestCase):
         r = [[1, -1, 2]]
         self.assertEqual(s.optimize(r, [1], [1], [1], 2), ("OPT", [2]))
         self.assertEqual(s.optimize(r, [1], [1], [0], 2), ("LIMIT", []))
+
+    def test_drive_artificial_variables_down_during_phase_i(self):
+        for r, expected in [([[1, 0, 1]], "OPT"), ([[1, 0, 1], [1, 0, 2]], "INF"), ([[1, 1, 2]], "OPT")]:
+            ids = s.initial(r, 1)
+            self.assertEqual(s.phase_one(r, [1], ids, [10]), expected)

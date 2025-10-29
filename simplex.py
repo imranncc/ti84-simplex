@@ -227,3 +227,21 @@ def optimize(rows, c, ids, budget, phase):
         if not exchange(ids, i, j, budget):
             return "LIMIT", []
         del inv
+
+
+def phase_one(rows, c, ids, budget):
+    start = len(c) + len(rows)
+    if not any(j >= start for j in ids):
+        return "OPT"
+    status, values = optimize(rows, c, ids, budget, 1)
+    if status != "OPT":
+        return status
+    total = 0.0
+    for i in range(len(ids)):
+        if ids[i] >= start:
+            total += values[i]
+    if 0 < total <= EPS:
+        raise ArithmeticError()
+    if total > EPS:
+        return "INF"
+    return "OPT"
