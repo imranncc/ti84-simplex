@@ -329,3 +329,13 @@ def solve(c, rows, limit=300):
     except ArithmeticError:
         pass
     return "NUMERIC", [], None
+
+
+def render(result, write):
+    status, x, z = result
+    if status != "OPT":
+        write(status)
+        return
+    for i in range(len(x)):
+        write("x{}={:.10g}".format(i + 1, x[i]))
+    write("z*={:.10g}".format(z))

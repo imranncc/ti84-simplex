@@ -151,3 +151,9 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(s.solve([0, -1], [])[2], 0)
         self.assertEqual(s.solve([1], [])[0], "UNBD")
         self.assertEqual(s.solve([1, 1], [[1, 1, -1, 4]])[2], 4)
+
+    def test_print_decision_values_and_the_objective_at_ten_digits(self):
+        lines = []
+        s.render(("OPT", [1/3], 2), lines.append)
+        s.render(("LIMIT", [], None), lines.append)
+        self.assertEqual(lines, ["x1=0.3333333333", "z*=2", "LIMIT"])
