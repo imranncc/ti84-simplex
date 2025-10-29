@@ -138,3 +138,11 @@ class DemoTests(unittest.TestCase):
     def test_check_redundant_equations_against_inconsistent_bounds(self):
         self.assertEqual(s.solve([1], [[1, 0, 2], [2, 0, 4], [0, 0, 0]])[2], 2)
         self.assertEqual(s.solve([1], [[0, 0, 1]])[0], "INF")
+
+    def test_preserve_optima_under_row_reversal_and_rescaling(self):
+        for a in [1e-8, 1, 100, 1e8]:
+            rows = [[-a, 1, -3*a], [a, 1, a]]
+            copy = [r[:] for r in rows]
+            for model in (rows, rows[::-1]):
+                self.assertAlmostEqual(s.solve([1], model)[2], 3)
+            self.assertEqual(rows, copy)
