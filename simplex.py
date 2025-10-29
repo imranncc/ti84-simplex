@@ -264,3 +264,14 @@ def cleanup(rows, n, ids, budget):
                 raise ArithmeticError()
         del inv
     return True
+
+
+def unpack(ids, values, n):
+    x = [0.0] * n
+    for i in range(len(ids)):
+        j = ids[i]
+        if j < n:
+            x[j] = values[i]
+        elif j >= n + len(ids) and values[i] > EPS:
+            raise ArithmeticError()
+    return x

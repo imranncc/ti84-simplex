@@ -105,3 +105,7 @@ class DemoTests(unittest.TestCase):
         ids = [0, 4]
         self.assertTrue(s.cleanup(r, 1, ids, [0]))
         self.assertEqual(ids, [0, 4])
+
+    def test_recover_decision_values_without_exposing_auxiliary_columns(self):
+        self.assertEqual(s.unpack([1, 3], [5, 2], 2), [0, 5])
+        self.assertRaises(ArithmeticError, s.unpack, [2], [1], 1)
