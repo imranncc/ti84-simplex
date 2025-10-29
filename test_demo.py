@@ -134,3 +134,7 @@ class DemoTests(unittest.TestCase):
     def test_cover_the_degenerate_four_variable_cycling_example(self):
         rows = [[.5, -5.5, -2.5, 9, -1, 0], [.5, -1.5, -.5, 1, -1, 0], [1, 0, 0, 0, -1, 1]]
         self.assertEqual(s.solve([10, -57, -9, -24], rows, 15)[2], 1)
+
+    def test_check_redundant_equations_against_inconsistent_bounds(self):
+        self.assertEqual(s.solve([1], [[1, 0, 2], [2, 0, 4], [0, 0, 0]])[2], 2)
+        self.assertEqual(s.solve([1], [[0, 0, 1]])[0], "INF")
