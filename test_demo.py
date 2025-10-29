@@ -130,3 +130,7 @@ class DemoTests(unittest.TestCase):
     def test_check_pricing_near_the_objective_precision_limit(self):
         self.assertEqual(s.solve([1, 1e-12], [[1, 0, -1, 1]])[0], "NUMERIC")
         self.assertEqual(s.solve([1e-12], [[1, -1, 1]])[2], 1e-12)
+
+    def test_cover_the_degenerate_four_variable_cycling_example(self):
+        rows = [[.5, -5.5, -2.5, 9, -1, 0], [.5, -1.5, -.5, 1, -1, 0], [1, 0, 0, 0, -1, 1]]
+        self.assertEqual(s.solve([10, -57, -9, -24], rows, 15)[2], 1)
