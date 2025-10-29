@@ -157,3 +157,10 @@ class DemoTests(unittest.TestCase):
         s.render(("OPT", [1/3], 2), lines.append)
         s.render(("LIMIT", [], None), lines.append)
         self.assertEqual(lines, ["x1=0.3333333333", "z*=2", "LIMIT"])
+
+    def test_report_malformed_or_incomplete_terminal_input(self):
+        for lines, last in [([], "INVALID"), (["1 1","1","1 -1.1 2"], "INVALID"),
+                            (["1 1","1","1 0 1"], "z*=1")]:
+            out = []
+            s.run(iter(lines).__next__, out.append)
+            self.assertEqual(out[-1], last)

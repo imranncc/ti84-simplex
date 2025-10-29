@@ -339,3 +339,13 @@ def render(result, write):
     for i in range(len(x)):
         write("x{}={:.10g}".format(i + 1, x[i]))
     write("z*={:.10g}".format(z))
+
+
+def run(read=input, write=print):
+    try:
+        c, rows = read_model(read)
+        render(solve(c, rows), write)
+    except (ValueError, EOFError, StopIteration, OverflowError):
+        write("INVALID")
+    except MemoryError:
+        write("MEMORY")
