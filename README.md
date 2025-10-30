@@ -23,3 +23,21 @@ z*=10
 ~~~
 
 To minimize 2x + 3y with x+y ≥ 2, use examples/minimum.txt. Negate the reported objective of −4 to recover cost 4.
+
+
+## Reading a result
+
+| Output | Meaning | Next step |
+| --- | --- | --- |
+| INF | Phase I found residual artificial mass | Compare bounds with examples/infeasible.txt |
+| UNBD | An improving direction has no limiting row | Check missing upper bounds against examples/unbounded.txt |
+| MEMORY | Allocation failed | Reduce model size |
+| LIMIT | The pivot budget ran out | Inspect degeneracy before increasing limit |
+| INVALID | Input failed validation | Check row lengths, signs and finite values |
+| NUMERIC | Arithmetic or residual checks failed | Rescale units and verify independently |
+
+solve(c, rows, limit=300) returns status, decision list and objective. OPT carries values. Other statuses carry an empty list and None. Invalid API input may raise ValueError. Each row ends in the relation code and right-hand side.
+
+Phase I maximizes negative artificial mass. A zero artificial can leave through a transformed coefficient. A redundant row may keep a fixed zero artificial. Phase II prices the requested objective. The lowest improving column enters and the lowest basic ID breaks exact ratio ties. Each pivot rebuilds the inverse with partial pivoting. With m rows and n variables, working storage grows as O(mn + m²) and inversion costs O(m³). Floating point tolerances can hide very small violations or improvements. Avoid ill-conditioned models.
+
+Run python3 -m unittest -v test_demo from this directory. The desktop oracle uses fractions to price bounded polygons and never classifies unboundedness. For a hardware check enter all four decks, record firmware, available memory, output and any parser failure. No device result is assumed.

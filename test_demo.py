@@ -223,3 +223,9 @@ class DemoTests(unittest.TestCase):
         readme = Path("README.md").read_text()
         self.assertIn(Path("examples/production.txt").read_text(), readme)
         self.assertIn("z*=10", readme)
+
+    def test_document_solver_limits_and_recovery_actions(self):
+        from pathlib import Path
+        text = Path("README.md").read_text()
+        for label in ("INF","UNBD","MEMORY","LIMIT","INVALID","NUMERIC"):
+            self.assertIn("| "+label+" |", text)
