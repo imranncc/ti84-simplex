@@ -191,3 +191,8 @@ class DemoTests(unittest.TestCase):
             out = []
             s.run(iter(Path("examples/"+case+".txt").read_text().splitlines()).__next__, out.append)
             self.assertEqual(out, [status])
+
+    def test_intersect_pairs_of_boundaries_with_exact_fractions(self):
+        from oracle import cross, Fraction
+        self.assertIsNone(cross([1,2,0,1], [2,4,0,3]))
+        self.assertEqual(cross([3,0,0,1], [0,1,0,2]), (Fraction(1,3), 2))
