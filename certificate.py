@@ -55,3 +55,15 @@ def feasible(n, rows, x):
         if (row[-2] == 0 and delta) or row[-2]*delta < 0:
             return False
     return True
+
+
+def dominates(c, rows, y):
+    if len(y) != len(rows):
+        return False
+    if any(len(row) != len(c)+2 or row[-2] not in (-1,0,1)
+           or exact(v)*row[-2] > 0 for v, row in zip(y, rows)):
+        return False
+    for j, cost in enumerate(c):
+        if sum(exact(v)*exact(r[j]) for v, r in zip(y, rows)) < exact(cost):
+            return False
+    return True

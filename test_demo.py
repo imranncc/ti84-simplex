@@ -258,3 +258,10 @@ class DemoTests(unittest.TestCase):
         for x in ([-1],[],[1.0000000001]):
             self.assertFalse(cert.feasible(1, [[1,-1,1]], x))
         self.assertTrue(cert.feasible(1, [[3,0,1]], [cert.Fraction(1,3)]))
+
+    def test_verify_multiplier_signs_and_objective_domination(self):
+        import certificate as cert
+        rows = [[1,1,1],[1,-1,2]]
+        self.assertTrue(cert.dominates([1],rows,[-1,2]))
+        for y in ([1,0],[0,0],[]):
+            self.assertFalse(cert.dominates([1],rows,y))
