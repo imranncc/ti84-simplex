@@ -23,3 +23,13 @@ def dual(c, rows):
     limits = [[sign*rows[i][j] for i, sign in terms] + [1, value]
               for j, value in enumerate(c)]
     return cost, limits
+
+
+def combine(rows, values):
+    terms = weights(rows)
+    if len(terms) != len(values):
+        raise ValueError("weight count")
+    result = [0]*len(rows)
+    for (i, sign), value in zip(terms, values):
+        result[i] += sign*value
+    return result

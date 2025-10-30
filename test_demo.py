@@ -239,3 +239,10 @@ class DemoTests(unittest.TestCase):
         import certificate as cert
         rows = [[1,1,-1,4], [1,0,-1,2], [0,1,-1,3]]
         self.assertEqual(cert.dual([3,2], rows), ([-4,-2,-3], [[1,1,0,1,3],[1,0,1,1,2]]))
+
+    def test_recover_one_signed_multiplier_per_original_constraint(self):
+        import certificate as cert
+        rows = [[1,0,2],[1,1,1]]
+        self.assertEqual(cert.combine(rows,[1,3,5]),[-2,-5])
+        with self.assertRaises(ValueError):
+            cert.combine(rows,[1])
