@@ -252,3 +252,9 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(cert.recover([1/3]), [cert.Fraction(1,3)])
         with self.assertRaises(ValueError):
             cert.recover([float("inf")])
+
+    def test_check_primal_feasibility_with_rational_arithmetic(self):
+        import certificate as cert
+        for x in ([-1],[],[1.0000000001]):
+            self.assertFalse(cert.feasible(1, [[1,-1,1]], x))
+        self.assertTrue(cert.feasible(1, [[3,0,1]], [cert.Fraction(1,3)]))

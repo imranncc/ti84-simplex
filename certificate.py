@@ -39,3 +39,19 @@ def recover(values):
     if not all(isfinite(v) for v in values):
         raise ValueError("nonfinite candidate")
     return [Fraction(v).limit_denominator(1000000) for v in values]
+
+
+def exact(value):
+    return Fraction(str(value))
+
+
+def feasible(n, rows, x):
+    if len(x) != n or any(exact(v) < 0 for v in x):
+        return False
+    for row in rows:
+        if len(row) != n+2 or row[-2] not in (-1,0,1):
+            return False
+        delta = sum(exact(row[j])*exact(x[j]) for j in range(n)) - exact(row[-1])
+        if (row[-2] == 0 and delta) or row[-2]*delta < 0:
+            return False
+    return True
