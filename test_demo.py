@@ -246,3 +246,9 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(cert.combine(rows,[1,3,5]),[-2,-5])
         with self.assertRaises(ValueError):
             cert.combine(rows,[1])
+
+    def test_recover_small_fractions_from_candidate_solutions(self):
+        import certificate as cert
+        self.assertEqual(cert.recover([1/3]), [cert.Fraction(1,3)])
+        with self.assertRaises(ValueError):
+            cert.recover([float("inf")])

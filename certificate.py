@@ -33,3 +33,9 @@ def combine(rows, values):
     for (i, sign), value in zip(terms, values):
         result[i] += sign*value
     return result
+
+
+def recover(values):
+    if not all(isfinite(v) for v in values):
+        raise ValueError("nonfinite candidate")
+    return [Fraction(v).limit_denominator(1000000) for v in values]
