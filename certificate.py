@@ -15,3 +15,11 @@ def weights(rows):
         if row[-2] >= 0:
             terms.append((i, -1))
     return terms
+
+
+def dual(c, rows):
+    terms = weights(rows)
+    cost = [-sign*rows[i][-1] for i, sign in terms]
+    limits = [[sign*rows[i][j] for i, sign in terms] + [1, value]
+              for j, value in enumerate(c)]
+    return cost, limits

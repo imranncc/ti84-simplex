@@ -234,3 +234,8 @@ class DemoTests(unittest.TestCase):
         import certificate as cert
         self.assertEqual(cert.weights([[1,-1,2],[1,1,1],[3,0,4]]),
                          [(0,1),(1,-1),(2,1),(2,-1)])
+
+    def test_construct_the_dual_bound_for_a_maximization_problem(self):
+        import certificate as cert
+        rows = [[1,1,-1,4], [1,0,-1,2], [0,1,-1,3]]
+        self.assertEqual(cert.dual([3,2], rows), ([-4,-2,-3], [[1,1,0,1,3],[1,0,1,1,2]]))
