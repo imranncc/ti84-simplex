@@ -229,3 +229,8 @@ class DemoTests(unittest.TestCase):
         text = Path("README.md").read_text()
         for label in ("INF","UNBD","MEMORY","LIMIT","INVALID","NUMERIC"):
             self.assertIn("| "+label+" |", text)
+
+    def test_expand_each_constraint_into_signed_dual_weights(self):
+        import certificate as cert
+        self.assertEqual(cert.weights([[1,-1,2],[1,1,1],[3,0,4]]),
+                         [(0,1),(1,-1),(2,1),(2,-1)])
