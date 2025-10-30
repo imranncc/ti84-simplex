@@ -265,3 +265,10 @@ class DemoTests(unittest.TestCase):
         self.assertTrue(cert.dominates([1],rows,[-1,2]))
         for y in ([1,0],[0,0],[]):
             self.assertFalse(cert.dominates([1],rows,y))
+
+    def test_accept_a_certificate_only_at_zero_duality_gap(self):
+        import certificate as cert
+        rows = [[1,1,-1,4],[1,0,-1,2],[0,1,-1,3]]
+        self.assertEqual(cert.verify([3,2],rows,[2,2],[2,1,0]),10)
+        self.assertIsNone(cert.verify([3,2],rows,[1,2],[2,1,0]))
+        self.assertIsNone(cert.verify([3,2],rows,[3,1],[2,0,0]))

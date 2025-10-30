@@ -67,3 +67,11 @@ def dominates(c, rows, y):
         if sum(exact(v)*exact(r[j]) for v, r in zip(y, rows)) < exact(cost):
             return False
     return True
+
+
+def verify(c, rows, x, y):
+    if not feasible(len(c), rows, x) or not dominates(c, rows, y):
+        return None
+    score = sum(exact(v)*exact(cost) for v, cost in zip(x,c))
+    bound = sum(exact(v)*exact(row[-1]) for v, row in zip(y,rows))
+    return score if score == bound else None
