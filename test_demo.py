@@ -217,3 +217,9 @@ class DemoTests(unittest.TestCase):
                             else:
                                 self.assertEqual(status, "OPT")
                                 self.assertAlmostEqual(got, float(z))
+
+    def test_walk_through_the_production_optimum_by_hand(self):
+        from pathlib import Path
+        readme = Path("README.md").read_text()
+        self.assertIn(Path("examples/production.txt").read_text(), readme)
+        self.assertIn("z*=10", readme)
