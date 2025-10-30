@@ -196,3 +196,8 @@ class DemoTests(unittest.TestCase):
         from oracle import cross, Fraction
         self.assertIsNone(cross([1,2,0,1], [2,4,0,3]))
         self.assertEqual(cross([3,0,0,1], [0,1,0,2]), (Fraction(1,3), 2))
+
+    def test_price_feasible_vertices_independently_of_the_solver(self):
+        from oracle import maximum
+        self.assertEqual(maximum([2,1], [[1,1,-1,3]]), 6)
+        self.assertIsNone(maximum([1,1], [[1,1,-1,-1]]))
