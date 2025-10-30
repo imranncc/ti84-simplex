@@ -75,3 +75,19 @@ def verify(c, rows, x, y):
     score = sum(exact(v)*exact(cost) for v, cost in zip(x,c))
     bound = sum(exact(v)*exact(row[-1]) for v, row in zip(y,rows))
     return score if score == bound else None
+
+
+def prove(c, rows):
+    status, point, _ = simplex.solve(c, rows)
+    if status != "OPT":
+        return None
+    y = []
+    if rows:
+        status, values, _ = simplex.solve(*dual(c, rows))
+        if status != "OPT":
+            return None
+        y = combine(rows, recover(values))
+    x = recover(point)
+    value = verify(c, rows, x, y)
+    if value is not None:
+        return x, y, value

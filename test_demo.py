@@ -272,3 +272,10 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(cert.verify([3,2],rows,[2,2],[2,1,0]),10)
         self.assertIsNone(cert.verify([3,2],rows,[1,2],[2,1,0]))
         self.assertIsNone(cert.verify([3,2],rows,[3,1],[2,0,0]))
+
+    def test_generate_checked_witnesses_for_bounded_examples(self):
+        import certificate as cert
+        self.assertEqual(cert.prove([1], [[3,0,1]])[2], cert.Fraction(1,3))
+        self.assertEqual(cert.prove([-1], [[1,1,2]])[2], -2)
+        self.assertEqual(cert.prove([-1], [])[2], 0)
+        self.assertIsNone(cert.prove([1], []))
