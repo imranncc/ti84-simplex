@@ -201,3 +201,19 @@ class DemoTests(unittest.TestCase):
         from oracle import maximum
         self.assertEqual(maximum([2,1], [[1,1,-1,3]]), 6)
         self.assertIsNone(maximum([1,1], [[1,1,-1,-1]]))
+
+    def test_compare_mixed_constraints_against_180_exact_programs(self):
+        from oracle import maximum
+        for a, b in [(2,1), (1,-2), (-1,1), (0,1)]:
+            for sign in (-1,0,1):
+                for limit in (-2,0,1,4,11):
+                    rows = [[1,0,-1,3],[0,1,-1,4],[a,b,sign,limit]]
+                    for c in ([1,2],[-2,1],[1,-3]):
+                        z = maximum(c, rows)
+                        status, x, got = s.solve(c, rows)
+                        with self.subTest(c=c, rows=rows):
+                            if z is None:
+                                self.assertEqual(status, "INF")
+                            else:
+                                self.assertEqual(status, "OPT")
+                                self.assertAlmostEqual(got, float(z))
