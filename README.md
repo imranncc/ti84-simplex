@@ -41,3 +41,18 @@ solve(c, rows, limit=300) returns status, decision list and objective. OPT carri
 Phase I maximizes negative artificial mass. A zero artificial can leave through a transformed coefficient. A redundant row may keep a fixed zero artificial. Phase II prices the requested objective. The lowest improving column enters and the lowest basic ID breaks exact ratio ties. Each pivot rebuilds the inverse with partial pivoting. With m rows and n variables, working storage grows as O(mn + m²) and inversion costs O(m³). Floating point tolerances can hide very small violations or improvements. Avoid ill-conditioned models.
 
 Run python3 -m unittest -v test_demo from this directory. The desktop oracle uses fractions to price bounded polygons and never classifies unboundedness. For a hardware check enter all four decks, record firmware, available memory, output and any parser failure. No device result is assumed.
+
+
+## Check an upper bound on desktop
+
+Run python3 certificate.py < examples/production.txt for a second check.
+
+~~~
+point 2 2
+weights 2 1 0
+proved 10
+~~~
+
+The weights multiply the original constraints in order. Doubling the first and adding the second proves 3x + 2y ≤ 10. The point reaches 10. Lower bounds require nonpositive weights and equality weights are unrestricted.
+
+The same numerical solver proposes both witnesses. A separate checker verifies the recovered fractions, signs, coefficient bounds and equality of the two objectives without pivoting. It interprets parsed floats by their decimal string representation. Use small integer inputs to avoid losing precision at entry. A failed reconstruction yields no certificate and says nothing about feasibility.

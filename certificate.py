@@ -91,3 +91,17 @@ def prove(c, rows):
     value = verify(c, rows, x, y)
     if value is not None:
         return x, y, value
+
+
+if __name__ == "__main__":
+    try:
+        result = prove(*simplex.read_model(input))
+        if result is None:
+            print("No certificate")
+        else:
+            x, y, value = result
+            print("point", *x)
+            print("weights", *y)
+            print("proved", value)
+    except (ValueError, EOFError, ArithmeticError):
+        print("Invalid input or unresolved arithmetic")

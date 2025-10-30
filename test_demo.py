@@ -279,3 +279,11 @@ class DemoTests(unittest.TestCase):
         self.assertEqual(cert.prove([-1], [[1,1,2]])[2], -2)
         self.assertEqual(cert.prove([-1], [])[2], 0)
         self.assertIsNone(cert.prove([1], []))
+
+    def test_print_the_primal_point_and_its_matching_upper_bound(self):
+        import subprocess, sys
+        from pathlib import Path
+        out = subprocess.check_output([sys.executable,"certificate.py"],
+            input=Path("examples/production.txt").read_text(),text=True,timeout=4)
+        self.assertEqual(out, "point 2 2\nweights 2 1 0\nproved 10\n")
+        self.assertIn(out, Path("README.md").read_text())
