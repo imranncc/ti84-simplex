@@ -287,3 +287,12 @@ class DemoTests(unittest.TestCase):
             input=Path("examples/production.txt").read_text(),text=True,timeout=4)
         self.assertEqual(out, "point 2 2\nweights 2 1 0\nproved 10\n")
         self.assertIn(out, Path("README.md").read_text())
+
+    def test_bracket_the_pricing_tolerance_with_an_improving_ray(self):
+        for delta, expected in [(0,"OPT"), (1e-12,"NUMERIC"), (1e-10,"NUMERIC"),
+                                (1e-8,"UNBD"), (.1,"UNBD")]:
+            with self.subTest(delta=delta):
+                result = s.solve([1,-1+delta], [[1,-1,-1,0]])
+                self.assertEqual(result[0], expected)
+                if expected != "OPT":
+                    self.assertEqual(result[1:], ([],None))
