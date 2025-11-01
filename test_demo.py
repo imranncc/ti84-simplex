@@ -302,3 +302,11 @@ class DemoTests(unittest.TestCase):
             for rows in ([[1,0,1],[1,0,1+gap]], [[1,1,gap],[1,-1,0]]):
                 with self.subTest(rows=rows):
                     self.assertEqual(s.solve([1],rows)[0],status)
+
+    def test_check_a_feasible_direction_against_every_original_constraint(self):
+        import certificate as c
+        rows = [[1,-1,0,3],[1,0,1,4]]
+        self.assertTrue(c.direction(2,rows,[1,1]))
+        for d in ([1,0],[-1,-1],[1], [0,1]):
+            self.assertFalse(c.direction(2,rows,d))
+        self.assertFalse(c.direction(2,[[1,1,-1,3]],[1,1]))

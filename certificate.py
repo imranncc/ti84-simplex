@@ -105,3 +105,11 @@ if __name__ == "__main__":
             print("proved", value)
     except (ValueError, EOFError, ArithmeticError):
         print("Invalid input or unresolved arithmetic")
+
+
+def direction(n, rows, delta):
+    """Check feasibility of a direction with zero right-hand sides."""
+    if any(len(row) != n+2 for row in rows):
+        return False
+    homogeneous = [list(row[:-1])+[0] for row in rows]
+    return feasible(n, homogeneous, delta)
