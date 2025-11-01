@@ -113,3 +113,10 @@ def direction(n, rows, delta):
         return False
     homogeneous = [list(row[:-1])+[0] for row in rows]
     return feasible(n, homogeneous, delta)
+
+
+def ray(c, rows, point, delta):
+    if not feasible(len(c), rows, point) or not direction(len(c), rows, delta):
+        return None
+    gain = sum(exact(a)*exact(b) for a,b in zip(c,delta))
+    return gain if gain > 0 else None

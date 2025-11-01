@@ -310,3 +310,12 @@ class DemoTests(unittest.TestCase):
         for d in ([1,0],[-1,-1],[1], [0,1]):
             self.assertFalse(c.direction(2,rows,d))
         self.assertFalse(c.direction(2,[[1,1,-1,3]],[1,1]))
+
+    def test_prove_unbounded_improvement_from_a_feasible_starting_point(self):
+        import certificate as c
+        from fractions import Fraction
+        rows = [[1,-1,-1,0]]
+        self.assertEqual(c.ray([1,-.9999999999], rows,[0,0],[1,1]),Fraction(1,10**10))
+        self.assertIsNone(c.ray([1,-1],rows,[0,0],[1,1]))
+        self.assertIsNone(c.ray([1,0],rows,[1,0],[1,1]))
+        self.assertIsNone(c.ray([1,0],rows,[0,0],[1,0]))
