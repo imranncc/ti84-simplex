@@ -56,3 +56,8 @@ proved 10
 The weights multiply the original constraints in order. Doubling the first and adding the second proves 3x + 2y ≤ 10. The point reaches 10. Lower bounds require nonpositive weights and equality weights are unrestricted.
 
 The same numerical solver proposes both witnesses. A separate checker verifies the recovered fractions, signs, coefficient bounds and equality of the two objectives without pivoting. It interprets parsed floats by their decimal string representation. Use small integer inputs to avoid losing precision at entry. A failed reconstruction yields no certificate and says nothing about feasibility.
+
+
+## Investigate a numerical stop
+
+Run python3 audit.py from this directory. Each row shows the case, numerical status and classification proved using an independently supplied witness. The ray starts at zero and moves equally in both coordinates. For the pair of equations, subtract the second equation from the first to obtain a negative right side with a zero left side. See DECISIONS.md for the rejected alternatives and limitations. The audit covers three specific cases.

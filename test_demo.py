@@ -328,3 +328,18 @@ class DemoTests(unittest.TestCase):
         self.assertFalse(c.contradiction(1,rows,[-1,1]))
         self.assertFalse(c.contradiction(1,[[1,1,1]],[1]))
         self.assertFalse(c.contradiction(1,[[1,-1,0]],[1]))
+
+    def test_replay_the_precision_failures_with_independent_witnesses(self):
+        import subprocess, sys
+        out = subprocess.check_output([sys.executable,"audit.py"],text=True,timeout=4)
+        self.assertEqual(out.splitlines(), ["ray NUMERIC UNBD","bound NUMERIC INF","pair NUMERIC INF"])
+
+    def test_no_false_proof_on_flat_ray(self):
+        import certificate as cert
+        for cost in ([0,0],[1,-1],[-2,1]):
+            self.assertIsNone(cert.ray(cost, [[1,-1,-1,0]], [0,0],[1,1]))
+
+    def test_no_false_proof_on_consistent_bounds(self):
+        import certificate as cert
+        for n in (0,1,2):
+            self.assertFalse(cert.contradiction(1,[[1,1,n],[1,-1,n]],[-1,1]))
