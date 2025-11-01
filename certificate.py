@@ -120,3 +120,9 @@ def ray(c, rows, point, delta):
         return None
     gain = sum(exact(a)*exact(b) for a,b in zip(c,delta))
     return gain if gain > 0 else None
+
+
+def contradiction(n, rows, y):
+    if n < 1 or not dominates([0]*n, rows, y):
+        return False
+    return sum(exact(v)*exact(r[-1]) for v,r in zip(y,rows)) < 0

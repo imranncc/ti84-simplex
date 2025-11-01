@@ -319,3 +319,12 @@ class DemoTests(unittest.TestCase):
         self.assertIsNone(c.ray([1,-1],rows,[0,0],[1,1]))
         self.assertIsNone(c.ray([1,0],rows,[1,0],[1,1]))
         self.assertIsNone(c.ray([1,0],rows,[0,0],[1,0]))
+
+    def test_check_infeasibility_through_a_weighted_contradiction(self):
+        import certificate as c
+        self.assertTrue(c.contradiction(1,[[1,-1,-1e-12]],[1]))
+        rows = [[1,0,1],[1,0,1.0000000001]]
+        self.assertTrue(c.contradiction(1,rows,[1,-1]))
+        self.assertFalse(c.contradiction(1,rows,[-1,1]))
+        self.assertFalse(c.contradiction(1,[[1,1,1]],[1]))
+        self.assertFalse(c.contradiction(1,[[1,-1,0]],[1]))
