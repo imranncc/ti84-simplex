@@ -296,3 +296,9 @@ class DemoTests(unittest.TestCase):
                 self.assertEqual(result[0], expected)
                 if expected != "OPT":
                     self.assertEqual(result[1:], ([],None))
+
+    def test_distinguish_contradictory_bounds_from_exact_duplicates(self):
+        for gap, status in [(0,"OPT"), (1e-10,"NUMERIC"), (1e-5,"INF")]:
+            for rows in ([[1,0,1],[1,0,1+gap]], [[1,1,gap],[1,-1,0]]):
+                with self.subTest(rows=rows):
+                    self.assertEqual(s.solve([1],rows)[0],status)
